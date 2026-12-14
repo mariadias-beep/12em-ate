@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual UFCD 5114 — Sistema Operativo Servidor</title>
+<style>
+:root{--ink:#17243a;--muted:#607086;--blue:#2457a6;--blue2:#eaf1fb;--teal:#087e83;--paper:#fff;--bg:#f2f5f9;--line:#dce3ec;--gold:#a86a10}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#142c50,#2457a6);color:#fff;padding:42px 22px 34px}
+.hero{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:700;opacity:.82}
+h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;margin:.5rem 0}.subtitle{font-size:1.15rem;max-width:850px;color:#e5edfa}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.pill{border:1px solid #ffffff55;background:#ffffff14;padding:7px 12px;border-radius:30px;font-size:.9rem}
+.toolbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.toolbar input{width:min(360px,90vw);padding:10px 13px;border:1px solid var(--line);border-radius:8px;font:inherit}
+button{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 14px;font:600 .92rem "Segoe UI",Arial;cursor:pointer}
+button.secondary{background:#e9eef6;color:var(--ink)}button:hover{filter:brightness(.95)}
+.layout{max-width:1180px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:24px}
+nav{align-self:start;position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;max-height:calc(100vh - 95px);overflow:auto}
+nav strong{display:block;margin-bottom:10px}nav a{display:block;text-decoration:none;color:#40536d;padding:5px 8px;border-radius:6px;font-size:.91rem}nav a:hover{background:var(--blue2);color:var(--blue)}
+main{min-width:0}.panel,.session,.intro-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:24px;margin-bottom:18px;box-shadow:0 3px 14px #1c355008}
+h2{font-size:1.65rem;line-height:1.25;margin:0 0 14px}h3{font-size:1.2rem;margin:22px 0 8px;color:#1d416f}h4{margin:15px 0 5px}
+p{margin:8px 0 12px}ul,ol{padding-left:24px}li{margin:5px 0}
+.callout{border-left:4px solid var(--teal);background:#edf8f7;padding:12px 15px;border-radius:0 8px 8px 0;margin:14px 0}
+.warning{border-left-color:#d28a22;background:#fff7e9}.bluebox{background:var(--blue2);padding:14px 16px;border-radius:9px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:#f7f9fc;border:1px solid var(--line);padding:13px;border-radius:9px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#edf2f8}
+.session{padding:0;overflow:hidden}.session summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;gap:14px;align-items:center;background:#fff}.session summary::-webkit-details-marker{display:none}
+.session summary:after{content:"＋";margin-left:auto;color:var(--blue);font-size:1.3rem;font-weight:700}.session[open] summary:after{content:"−"}
+.num{flex:0 0 42px;height:42px;border-radius:50%;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800}
+.stitle{font-weight:750;font-size:1.08rem}.duration{margin-left:auto;color:var(--muted);font-size:.88rem;white-space:nowrap;padding-right:12px}
+.content{padding:0 24px 24px;border-top:1px solid var(--line)}.task{background:#f5f8fc;border:1px dashed #9aacc4;border-radius:9px;padding:14px;margin:14px 0}
+.checklist label{display:flex;gap:9px;align-items:flex-start;margin:8px 0}.checklist input{margin-top:6px;accent-color:var(--teal);transform:scale(1.1)}
+.code{font-family:Consolas,monospace;background:#17243a;color:#e9f1ff;padding:12px 15px;border-radius:8px;overflow:auto;white-space:pre-wrap}
+.tag{display:inline-block;font-size:.78rem;color:#2457a6;background:#eaf1fb;padding:3px 8px;border-radius:20px;margin:2px}
+.progress-wrap{height:9px;background:#e7edf5;border-radius:10px;overflow:hidden;margin:12px 0}.progress{height:100%;width:0;background:var(--teal);transition:width .2s}
+footer{max-width:1180px;margin:25px auto 50px;padding:0 18px;color:var(--muted);font-size:.9rem}
+.hide{display:none!important}.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:30px 18px}.session summary{padding:14px}.duration{font-size:.8rem}.content{padding:0 16px 18px}.panel,.intro-card{padding:18px}nav{grid-template-columns:1fr}}
+@media print{body{background:#fff;font-size:11pt}.toolbar,nav,button{display:none!important}.layout{display:block;max-width:none;margin:0;padding:0}.panel,.session,.intro-card{box-shadow:none;break-inside:avoid;border:1px solid #bbb}.session{break-inside:auto}.session:not([open]) .content{display:block}.session summary:after{display:none}header{background:#fff!important;color:#000;padding:15px 0;border-bottom:2px solid #333}.subtitle{color:#333}.meta .pill{border:1px solid #777;background:#fff}.content{display:block!important}a{color:#000;text-decoration:none}footer{margin:15px 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">Manual de apoio à formação</div>
+  <h1>UFCD 5114<br>Sistema Operativo Servidor</h1>
+  <p class="subtitle">Plataforma proprietária — instalação, configuração e administração de um servidor Windows, integrado num projeto tecnológico com aplicações Android, microcontroladores ESP32 e serviços de dados.</p>
+  <div class="meta"><span class="pill">25 horas</span><span class="pill">17 sessões</span><span class="pill">Windows Server</span><span class="pill">Nível: iniciação</span></div>
+ </div>
+</header>
+<div class="toolbar">
+ <input id="search" type="search" placeholder="Pesquisar no manual (ex.: DNS, firewall, IIS)…" aria-label="Pesquisar no manual">
+ <button class="secondary" onclick="toggleAll(true)">Abrir sessões</button>
+ <button class="secondary" onclick="toggleAll(false)">Fechar sessões</button>
+ <button onclick="window.print()">Imprimir / Guardar PDF</button>
+</div>
+<div class="layout">
+<nav>
+ <strong>Neste manual</strong>
+ <a href="#objetivos">Objetivos e percurso</a><a href="#conceitos">1. Cliente e servidor</a>
+ <a href="#preparacao">2. Preparar a instalação</a><a href="#instalacao">3. Instalar Windows Server</a>
+ <a href="#administracao">4. Administrar recursos</a><a href="#rede">5. Configurar a rede</a>
+ <a href="#contas">6. Utilizadores e grupos</a><a href="#partilhas">7. Pastas partilhadas</a>
+ <a href="#ferramentas">8. Ferramentas de gestão</a><a href="#dnsdhcp">9. DNS e DHCP</a>
+ <a href="#http">10. HTTP e APIs</a><a href="#iis">11. IIS</a>
+ <a href="#dados">12. Bases de dados e cloud</a><a href="#iot">13. Comunicação IoT</a>
+ <a href="#backup">14. Cópias de segurança</a><a href="#seguranca">15. Segurança e firewall</a>
+ <a href="#clientes">16. Clientes e testes</a><a href="#avaliacao">17. Consolidação</a>
+ <a href="#glossario">Glossário</a><a href="#projeto">Projeto integrador</a>
+</nav>
+<main>
+<section class="intro-card" id="objetivos">
+ <h2>Como utilizar este manual</h2>
+ <p>O manual acompanha as 17 sessões da UFCD. Cada sessão apresenta os conceitos essenciais, exemplos e uma atividade orientada. Os procedimentos devem ser realizados numa máquina virtual ou num ambiente de laboratório autorizado.</p>
+ <div class="grid2"><div class="mini"><strong>Objetivo geral</strong><br>Preparar e administrar um sistema operativo servidor Windows, disponibilizando serviços de rede, ficheiros e alojamento a dispositivos clientes.</div><div class="mini"><strong>Contexto prático</strong><br>Um pequeno sistema IoT em que um ESP32 recolhe valores, uma aplicação Android consulta informação e o servidor disponibiliza serviços.</div></div>
+ <div class="callout"><strong>Regra de laboratório:</strong> não alteres configurações de rede, firewall, DHCP ou contas num servidor real sem autorização. Faz primeiro os testes numa máquina virtual e regista os valores usados.</div>
+ <h3>Objetivos de aprendizagem</h3>
+ <ul><li>Distinguir sistemas operativos cliente e servidor.</li><li>Identificar requisitos e instalar Windows Server numa máquina virtual.</li><li>Configurar rede, utilizadores, grupos e permissões.</li><li>Administrar serviços como DNS, DHCP e IIS.</li><li>Compreender a comunicação HTTP/REST entre aplicações e dispositivos IoT.</li><li>Aplicar medidas básicas de segurança e cópias de segurança.</li><li>Testar o acesso de computadores e telemóveis aos serviços disponibilizados.</li></ul>
+ <h3>Percurso e progresso</h3><div class="progress-wrap"><div class="progress" id="progress"></div></div><p class="small" id="progressText">0 de 17 sessões assinaladas como concluídas.</p>
+</section>
+<section class="panel" id="conceitos"><h2>Conceitos fundamentais</h2>
+ <h3>O que é um sistema operativo servidor?</h3><p>É um sistema operativo concebido para gerir recursos e disponibilizar serviços a outros equipamentos, chamados clientes. Pode controlar contas, armazenar ficheiros, gerir endereços de rede, resolver nomes e alojar páginas ou aplicações.</p>
+ <div class="grid2"><div class="mini"><strong>Sistema operativo cliente</strong><p>É utilizado diretamente por uma pessoa para executar aplicações, navegar na Internet, criar documentos ou programar. Exemplo: Windows 11.</p></div><div class="mini"><strong>Sistema operativo servidor</strong><p>É preparado para prestar serviços de forma centralizada a vários clientes. Exemplo: Windows Server.</p></div></div>
+ <h3>Exemplo de arquitetura para um projeto IoT</h3><p>O ESP32 recolhe temperatura e humidade. Envia os valores pela rede para um serviço. A aplicação Android consulta os dados e apresenta-os ao utilizador. O servidor pode alojar uma página Web, gerir nomes e endereços ou disponibilizar pastas.</p>
+ <div class="bluebox"><strong>Ideia-chave:</strong> servidor não significa necessariamente um computador muito grande. É o equipamento/sistema que presta um serviço; pode ser físico, virtual ou alojado numa plataforma cloud.</div>
+</section>
+
+<!-- SESSÕES -->
+<details class="session" id="s1" open><summary><span class="num">01</span><span class="stitle">Introdução aos sistemas operativos servidor</span><span class="duration">1h30</span></summary><div class="content">
+ <p>Um servidor recebe pedidos e disponibiliza recursos ou serviços a outros equipamentos. Os clientes podem ser computadores, telemóveis, tablets ou microcontroladores.</p>
+ <h3>Características habituais</h3><ul><li>Disponibilidade e funcionamento contínuo.</li><li>Gestão centralizada de utilizadores e permissões.</li><li>Partilha de ficheiros, impressoras e aplicações.</li><li>Serviços de rede, alojamento Web e armazenamento.</li><li>Registo de eventos, atualizações e mecanismos de segurança.</li></ul>
+ <h3>Cliente e servidor: exemplo</h3><table><tr><th>Elemento</th><th>Função</th></tr><tr><td>ESP32</td><td>Recolhe dados de sensores e envia-os.</td></tr><tr><td>Servidor</td><td>Recebe pedidos, aloja serviços e pode armazenar ou encaminhar informação.</td></tr><tr><td>Aplicação Android</td><td>Faz pedidos e apresenta os dados ao utilizador.</td></tr></table>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Indica três diferenças entre um sistema cliente e um sistema servidor.</li><li>Num projeto com ESP32 e Android, identifica quem pode assumir o papel de cliente e que serviços pode prestar o servidor.</li><li>Desenha um esquema com os três elementos e setas que representem a comunicação.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Consigo explicar o que é um servidor.</label><label><input type="checkbox" class="done"> Distingo cliente, servidor e dispositivo IoT.</label></div>
+</div></details>
+
+<details class="session" id="s2"><summary><span class="num">02</span><span class="stitle">Levantamento de necessidades e seleção do sistema operativo</span><span class="duration">1h30</span></summary><div class="content">
+ <p>Antes de instalar um servidor, é necessário perceber que serviços irá prestar, quantos clientes irá suportar e que recursos necessita.</p>
+ <h3>Requisitos a considerar</h3><ul><li><strong>Processador:</strong> capacidade de processamento e suporte para virtualização.</li><li><strong>Memória RAM:</strong> influencia o número de serviços e utilizadores suportados.</li><li><strong>Armazenamento:</strong> espaço para o sistema, aplicações, registos e dados.</li><li><strong>Rede:</strong> placa de rede e ligação estável.</li><li><strong>Software:</strong> versão do Windows Server, funções e ferramentas necessárias.</li></ul>
+ <div class="callout warning">Os requisitos mínimos dependem da versão concreta do Windows Server e das funções instaladas. Consulta sempre a documentação oficial da versão escolhida; não uses valores genéricos como garantia.</div>
+ <h3>Máquina virtual</h3><p>Uma máquina virtual (VM) simula um computador dentro do computador físico. Permite instalar e testar um servidor sem alterar diretamente o sistema principal.</p>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Abre o software de virtualização disponível na sala.</li><li>Cria uma máquina virtual com o nome <em>Servidor-UFCD5114</em>.</li><li>Define memória, processadores e disco virtual de acordo com os recursos disponíveis e os requisitos da versão escolhida.</li><li>Seleciona a imagem ISO do Windows Server, mas ainda não inicies a instalação.</li><li>Regista as configurações da VM.</li></ol></div>
+ <p><strong>Registo:</strong> versão escolhida, RAM atribuída, número de processadores virtuais e tamanho do disco virtual.</p>
+ <div class="checklist"><label><input type="checkbox" class="done"> Identifiquei os requisitos de hardware e software.</label><label><input type="checkbox" class="done"> Preparei a máquina virtual.</label></div>
+</div></details>
+
+<details class="session" id="s3"><summary><span class="num">03</span><span class="stitle">Instalação do sistema operativo servidor</span><span class="duration">1h30</span></summary><div class="content">
+ <p>A instalação utiliza normalmente uma imagem ISO. O assistente permite selecionar a edição, o tipo de instalação, o disco de destino e as opções iniciais.</p>
+ <h3>Etapas gerais</h3><ol><li>Iniciar a máquina virtual a partir da ISO.</li><li>Selecionar idioma, formato de hora e teclado.</li><li>Escolher a opção de instalação.</li><li>Selecionar a edição adequada (com ou sem Desktop Experience, conforme o exercício).</li><li>Aceitar os termos de licença e escolher o disco virtual.</li><li>Aguardar pela cópia dos ficheiros e reinícios.</li><li>Definir a palavra-passe da conta de administrador, de acordo com as regras da instituição.</li></ol>
+ <p>Após a instalação, configurar o nome do servidor, fuso horário, região, atualizações e rede.</p>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Instala o Windows Server na VM preparada.</li><li>Define o nome <code>SRV-UFCD</code> (ou o nome indicado pelo professor).</li><li>Confirma data, hora, região e estado das atualizações.</li><li>Regista a edição instalada e as configurações iniciais.</li></ol></div>
+ <div class="callout warning">Não publiques nem partilhes a palavra-passe do Administrador. Usa credenciais de laboratório e segue as instruções do professor.</div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Instalei o Windows Server.</label><label><input type="checkbox" class="done"> Configurei o nome e as opções iniciais.</label></div>
+</div></details>
+
+<details class="session" id="s4"><summary><span class="num">04</span><span class="stitle">Otimização: processos, memória e armazenamento</span><span class="duration">1h30</span></summary><div class="content">
+ <p>A administração de recursos permite perceber se o servidor está a utilizar corretamente o processador, a memória, o disco e a rede.</p>
+ <h3>Ferramentas e indicadores</h3><ul><li><strong>Gestor de Tarefas:</strong> apresenta processos e consumo de CPU, memória, disco e rede.</li><li><strong>Monitor de Recursos:</strong> permite analisar com mais detalhe a utilização dos recursos.</li><li><strong>Visualizador de Eventos:</strong> regista avisos, erros e acontecimentos do sistema.</li><li><strong>Gestão de Discos:</strong> permite consultar discos e volumes.</li></ul>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Abre o Gestor de Tarefas.</li><li>Identifica o processo que mais utiliza CPU e o que mais utiliza memória.</li><li>Consulta a utilização do disco e da rede.</li><li>Regista os valores observados e explica se parecem normais para a VM.</li><li>Identifica uma ação segura para libertar recursos, sem terminar processos essenciais.</li></ol></div>
+ <div class="callout">Não termines processos desconhecidos só porque consomem recursos. Primeiro identifica a sua função.</div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Consultei CPU, RAM, disco e rede.</label><label><input type="checkbox" class="done"> Identifiquei ferramentas de monitorização.</label></div>
+</div></details>
+
+<details class="session" id="s5"><summary><span class="num">05</span><span class="stitle">Configuração de rede e serviços de comunicação</span><span class="duration">1h30</span></summary><div class="content">
+ <p>Um servidor precisa de uma configuração de rede adequada para ser encontrado pelos clientes. Em muitos cenários, utiliza-se um endereço IP estático para que os clientes saibam onde o contactar.</p>
+ <h3>Parâmetros IPv4</h3><table><tr><th>Parâmetro</th><th>Significado</th><th>Exemplo ilustrativo</th></tr><tr><td>Endereço IP</td><td>Identifica o equipamento na rede.</td><td>192.168.10.10</td></tr><tr><td>Máscara</td><td>Indica a dimensão da rede local.</td><td>255.255.255.0</td></tr><tr><td>Gateway</td><td>Encaminha tráfego para outras redes.</td><td>192.168.10.1</td></tr><tr><td>DNS</td><td>Traduz nomes em endereços IP.</td><td>192.168.10.10 ou DNS autorizado</td></tr></table>
+ <p>Os valores são exemplos. A configuração real deve corresponder à rede do laboratório. Não atribuas um IP que já esteja a ser utilizado.</p>
+ <h3>Comandos de diagnóstico</h3><div class="code">ipconfig /all
+ping 192.168.10.1
+ping 192.168.10.10</div>
+ <p><code>ipconfig /all</code> apresenta a configuração de rede. <code>ping</code> testa se existe resposta de outro equipamento, quando a firewall e a rede permitem ICMP.</p>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Consulta a configuração com <code>ipconfig /all</code>.</li><li>Regista IP, máscara, gateway e DNS.</li><li>Com orientação do professor, configura um IP estático adequado à rede de laboratório.</li><li>Testa a comunicação com o gateway e com outro equipamento autorizado.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Identifiquei os parâmetros IPv4.</label><label><input type="checkbox" class="done"> Testei a comunicação na rede.</label></div>
+</div></details>
+
+<details class="session" id="s6"><summary><span class="num">06</span><span class="stitle">Utilizadores e grupos</span><span class="duration">1h30</span></summary><div class="content">
+ <p>As contas de utilizador permitem identificar quem acede ao servidor. Os grupos facilitam a atribuição de permissões a várias pessoas com necessidades semelhantes.</p>
+ <h3>Princípios importantes</h3><ul><li>Criar uma conta individual para cada utilizador.</li><li>Utilizar grupos de acordo com as funções desempenhadas.</li><li>Atribuir apenas as permissões necessárias (princípio do menor privilégio).</li><li>Evitar a utilização diária da conta Administrador.</li><li>Definir palavras-passe robustas e proteger as credenciais.</li></ul>
+ <p>Em contexto de domínio, as contas e grupos podem ser geridos através do Active Directory Domain Services. Num servidor autónomo, podem ser utilizadas contas locais através das ferramentas de gestão do computador.</p>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Abre <em>Computer Management</em> e localiza <em>Local Users and Groups</em>, se disponível na edição instalada.</li><li>Cria dois utilizadores de laboratório: <code>aluno_teste</code> e <code>professor_teste</code>.</li><li>Cria um grupo <code>Projeto_IoT</code>.</li><li>Adiciona os utilizadores ao grupo de acordo com a orientação do professor.</li><li>Regista a finalidade de cada conta e grupo.</li></ol></div>
+ <div class="callout warning">Não atribuas privilégios de administrador a todos os utilizadores. A atividade deve ser feita apenas na VM de laboratório.</div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Criei contas de teste.</label><label><input type="checkbox" class="done"> Compreendi a utilidade dos grupos e permissões.</label></div>
+</div></details>
+
+<details class="session" id="s7"><summary><span class="num">07</span><span class="stitle">Gestão de recursos e partilha de ficheiros</span><span class="duration">1h30</span></summary><div class="content">
+ <p>Uma pasta partilhada permite que vários clientes acedam a ficheiros através da rede. É útil para documentos, projetos, configurações e resultados de testes.</p>
+ <h3>Permissões</h3><p>As permissões de partilha controlam o acesso através da rede. As permissões NTFS controlam o acesso ao sistema de ficheiros. O acesso efetivo resulta da combinação das permissões aplicáveis; por isso, devem ser planeadas e testadas.</p>
+ <table><tr><th>Permissão</th><th>O que permite</th></tr><tr><td>Leitura</td><td>Consultar e abrir ficheiros.</td></tr><tr><td>Alteração</td><td>Ler, criar, modificar e eliminar, conforme as permissões efetivas.</td></tr><tr><td>Controlo total</td><td>Inclui alteração de permissões e outras operações administrativas.</td></tr></table>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Cria a pasta <code>C:\Projetos_IoT</code>.</li><li>Dentro dela cria <code>Dados</code>, <code>Configuracoes</code> e <code>Relatorios</code>.</li><li>Partilha a pasta de acordo com as instruções do professor.</li><li>Atribui acesso de leitura a um utilizador e acesso de alteração a outro, se o cenário o justificar.</li><li>A partir de um cliente, testa o acesso usando o caminho de rede apresentado pelo Windows.</li></ol></div>
+ <div class="callout">Testa sempre com uma conta de utilizador normal. Estar autenticado como administrador pode esconder problemas de permissões.</div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Criei uma estrutura de pastas.</label><label><input type="checkbox" class="done"> Partilhei e testei o acesso.</label></div>
+</div></details>
+
+<details class="session" id="s8"><summary><span class="num">08</span><span class="stitle">Ferramentas de administração e gestão de serviços</span><span class="duration">1h30</span></summary><div class="content">
+ <p>O Windows Server inclui ferramentas para instalar funções, gerir equipamentos, configurar serviços e acompanhar o estado do sistema.</p>
+ <ul><li><strong>Server Manager:</strong> painel central para gerir o servidor e adicionar funções e funcionalidades.</li><li><strong>Computer Management:</strong> gestão de utilizadores locais, discos, partilhas e outros componentes.</li><li><strong>Services:</strong> consulta e gestão dos serviços do Windows.</li><li><strong>Windows Admin Center:</strong> ferramenta de administração baseada na Web, quando instalada e configurada.</li></ul>
+ <h3>Serviços do Windows</h3><p>Um serviço pode executar tarefas em segundo plano, sem exigir uma janela aberta. Exemplos incluem serviços de rede, atualização e alojamento.</p>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Abre o Server Manager e identifica o nome do servidor.</li><li>Explora as opções de gestão local e de funções.</li><li>Abre <code>services.msc</code>.</li><li>Escolhe dois serviços e regista o nome, estado e tipo de arranque.</li><li>Não alteres serviços sem indicação do professor.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Localizei as principais ferramentas.</label><label><input type="checkbox" class="done"> Identifiquei serviços e respetivo estado.</label></div>
+</div></details>
+
+<details class="session" id="s9"><summary><span class="num">09</span><span class="stitle">Instalação e configuração de DNS e DHCP</span><span class="duration">1h30</span></summary><div class="content">
+ <h3>DNS — Domain Name System</h3><p>O DNS traduz nomes, como <code>servidor.exemplo.local</code>, em endereços IP. Evita que os utilizadores tenham de memorizar endereços numéricos.</p>
+ <h3>DHCP — Dynamic Host Configuration Protocol</h3><p>O DHCP atribui automaticamente configurações de rede aos clientes, como endereço IP, máscara, gateway e DNS. Um âmbito (scope) define o intervalo de endereços que pode ser atribuído.</p>
+ <table><tr><th>Serviço</th><th>Problema que resolve</th><th>Exemplo</th></tr><tr><td>DNS</td><td>Encontrar serviços através de nomes.</td><td>Resolver <code>srv.exemplo.local</code>.</td></tr><tr><td>DHCP</td><td>Configurar clientes sem introduzir manualmente os parâmetros.</td><td>Atribuir IP a um portátil.</td></tr></table>
+ <div class="callout warning"><strong>Atenção:</strong> não atives um servidor DHCP numa rede escolar ou doméstica real sem autorização. Dois servidores DHCP não coordenados podem distribuir configurações incompatíveis.</div>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>No Server Manager, identifica onde se adicionam as funções DNS e DHCP.</li><li>Com o professor, instala as funções na VM ou observa uma demonstração.</li><li>Explora a criação de uma zona DNS de laboratório e a criação de um âmbito DHCP.</li><li>Regista o nome da zona, o intervalo de IP, a máscara, o gateway e o DNS configurados no exercício.</li><li>Explica a diferença entre resolução de nomes e atribuição automática de IP.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Distingo DNS de DHCP.</label><label><input type="checkbox" class="done"> Identifiquei zona DNS e âmbito DHCP.</label></div>
+</div></details>
+
+<details class="session" id="s10"><summary><span class="num">10</span><span class="stitle">HTTP, APIs e protocolos de comunicação IoT</span><span class="duration">1h30</span></summary><div class="content">
+ <p>As aplicações comunicam através de protocolos. Na Web, o HTTP define como um cliente envia um pedido e como o servidor devolve uma resposta.</p>
+ <h3>Pedido e resposta</h3><ul><li><strong>Cliente:</strong> inicia a comunicação, por exemplo, uma aplicação Android.</li><li><strong>Pedido:</strong> mensagem enviada ao servidor, com método, endereço e, quando necessário, dados.</li><li><strong>Servidor:</strong> recebe o pedido e executa a operação.</li><li><strong>Resposta:</strong> inclui um código de estado e, frequentemente, conteúdo.</li></ul>
+ <h3>Métodos HTTP frequentes</h3><table><tr><th>Método</th><th>Utilização comum</th></tr><tr><td>GET</td><td>Consultar informação.</td></tr><tr><td>POST</td><td>Enviar informação ou criar um recurso.</td></tr><tr><td>PUT</td><td>Substituir/atualizar um recurso.</td></tr><tr><td>DELETE</td><td>Eliminar um recurso.</td></tr></table>
+ <p>Uma API é uma interface que permite a um programa utilizar funcionalidades ou dados de outro sistema. Uma API REST utiliza normalmente recursos identificados por URLs e métodos HTTP.</p>
+ <div class="bluebox"><strong>Exemplo conceptual:</strong> a aplicação Android envia um pedido GET a <code>https://servidor.exemplo/api/leituras</code>. O serviço responde com dados, por exemplo, em formato JSON.</div>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Identifica a aplicação Android como cliente.</li><li>Indica que sistema recebe o pedido.</li><li>Descreve o que acontece num pedido GET e num pedido POST.</li><li>Desenha o percurso dos dados entre Android, servidor e ESP32.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Explico pedido e resposta HTTP.</label><label><input type="checkbox" class="done"> Distingo GET e POST.</label></div>
+</div></details>
+
+<details class="session" id="s11"><summary><span class="num">11</span><span class="stitle">Alojamento Web com IIS</span><span class="duration">1h30</span></summary><div class="content">
+ <p>O IIS (Internet Information Services) é a plataforma de alojamento Web da Microsoft para Windows Server. Permite publicar páginas e aplicações Web e gerir sites, ligações e registos.</p>
+ <h3>Conceitos essenciais</h3><ul><li><strong>Site:</strong> conjunto de conteúdo Web disponibilizado pelo servidor.</li><li><strong>Diretório físico:</strong> pasta onde se encontram os ficheiros do site.</li><li><strong>Binding:</strong> associação do site a um endereço IP, porta e, opcionalmente, nome de anfitrião.</li><li><strong>Porta 80:</strong> porta habitual para HTTP.</li><li><strong>Porta 443:</strong> porta habitual para HTTPS, com configuração de certificado TLS.</li></ul>
+ <h3>Publicar uma página de teste</h3><ol><li>Abre o Server Manager e adiciona a função <em>Web Server (IIS)</em>.</li><li>Confirma a instalação dos componentes necessários.</li><li>Abre o IIS Manager.</li><li>Identifica o site predefinido e a pasta física associada.</li><li>Cria uma página <code>index.html</code> simples na pasta indicada pelo professor.</li><li>Testa primeiro no próprio servidor através de <code>http://localhost</code>.</li><li>Depois testa a partir de outro cliente usando o endereço IP do servidor.</li></ol>
+ <div class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-PT"&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Servidor UFCD&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Servidor Web a funcionar!&lt;/h1&gt;
+  &lt;p&gt;Página de teste da UFCD 5114.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+ <div class="callout warning">Se a página abrir no servidor mas não noutro equipamento, verifica o IP utilizado, a rede da VM, o estado do site e a regra da firewall para HTTP. Não abras portas para a Internet sem planeamento e autorização.</div>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Instala o IIS na VM.</li><li>Publica a página de teste.</li><li>Testa com <code>localhost</code> e, depois, com o IP do servidor.</li><li>Se a rede do laboratório permitir, abre a página num telemóvel ligado à mesma rede.</li><li>Regista o endereço usado e o resultado de cada teste.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Instalei ou explorei o IIS.</label><label><input type="checkbox" class="done"> Publiquei e testei uma página Web.</label></div>
+</div></details>
+
+<details class="session" id="s12"><summary><span class="num">12</span><span class="stitle">Armazenamento de dados e plataformas cloud</span><span class="duration">1h30</span></summary><div class="content">
+ <p>Um projeto IoT precisa de guardar as leituras recolhidas pelos sensores. Os dados podem ser guardados numa base de dados instalada no servidor ou numa plataforma cloud.</p>
+ <h3>Exemplo de tabela de leituras</h3><table><tr><th>Campo</th><th>Tipo possível</th><th>Finalidade</th></tr><tr><td>id</td><td>Inteiro / identificador</td><td>Identifica cada registo.</td></tr><tr><td>dispositivo</td><td>Texto</td><td>Identifica o ESP32.</td></tr><tr><td>temperatura</td><td>Numérico</td><td>Guarda a temperatura.</td></tr><tr><td>humidade</td><td>Numérico</td><td>Guarda a humidade.</td></tr><tr><td>data_hora</td><td>Data/hora</td><td>Indica quando foi recolhida a leitura.</td></tr></table>
+ <h3>Supabase</h3><p>O Supabase é uma plataforma cloud que disponibiliza, entre outros componentes, uma base de dados PostgreSQL e interfaces para aceder aos dados. Neste exercício, a plataforma é usada como exemplo de serviço de dados externo; não é uma função do Windows Server.</p>
+ <div class="callout warning">Nunca coloques chaves secretas, palavras-passe ou credenciais de administração no código da aplicação Android, num repositório público ou numa página Web. Restringe o acesso com políticas adequadas, como Row Level Security (RLS), e utiliza um serviço intermédio quando for necessário proteger segredos.</div>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Entra no projeto Supabase disponibilizado para a atividade.</li><li>Cria uma tabela chamada <code>leituras</code>.</li><li>Adiciona campos para dispositivo, temperatura, humidade e data/hora.</li><li>Insere um registo de teste com valores simulados.</li><li>Consulta a tabela e confirma que o registo ficou guardado.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Identifiquei os campos de uma tabela de sensores.</label><label><input type="checkbox" class="done"> Criei ou explorei uma tabela de teste.</label></div>
+</div></details>
+
+<details class="session" id="s13"><summary><span class="num">13</span><span class="stitle">Comunicação entre ESP32, Android e serviços de dados</span><span class="duration">1h30</span></summary><div class="content">
+ <h3>Formas de comunicação</h3><table><tr><th>Tecnologia</th><th>Descrição</th><th>Exemplo de utilização</th></tr><tr><td>Wi-Fi</td><td>Ligação de dispositivos a uma rede sem fios.</td><td>ESP32 envia leituras para um serviço na rede.</td></tr><tr><td>HTTP/REST</td><td>Pedidos e respostas entre aplicações.</td><td>Android consulta uma API.</td></tr><tr><td>MQTT</td><td>Protocolo de mensagens baseado em publicação/subscrição e broker.</td><td>Sensor publica leituras num tópico.</td></tr><tr><td>Bluetooth</td><td>Comunicação sem fios de curto alcance.</td><td>Telemóvel comunica diretamente com um dispositivo próximo.</td></tr></table>
+ <h3>Exemplo de fluxo de dados</h3><ol><li>O sensor mede a temperatura.</li><li>O ESP32 prepara a leitura.</li><li>O ESP32 envia a leitura por Wi-Fi, por HTTP ou MQTT.</li><li>Um serviço recebe e valida os dados.</li><li>Os dados são guardados numa base de dados.</li><li>A aplicação Android consulta os dados e apresenta-os.</li></ol>
+ <div class="bluebox"><strong>Nota:</strong> o ESP32 não tem obrigatoriamente de comunicar diretamente com o Windows Server. Pode comunicar com um serviço/API ou plataforma cloud, dependendo da arquitetura escolhida.</div>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Compara Wi-Fi, Bluetooth, HTTP/REST e MQTT.</li><li>Escolhe uma solução para enviar leituras de um ESP32 para um serviço.</li><li>Desenha o percurso ESP32 → serviço → base de dados → Android.</li><li>Indica uma vantagem e uma limitação da solução escolhida.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Distingo os principais protocolos e tecnologias.</label><label><input type="checkbox" class="done"> Representei o percurso dos dados IoT.</label></div>
+</div></details>
+
+<details class="session" id="s14"><summary><span class="num">14</span><span class="stitle">Backup e recuperação de dados</span><span class="duration">1h30</span></summary><div class="content">
+ <p>Uma cópia de segurança (backup) é uma cópia dos dados que permite recuperá-los em caso de eliminação acidental, falha ou corrupção.</p>
+ <h3>Decisões a tomar</h3><ul><li><strong>O que copiar:</strong> pastas de projeto, ficheiros de configuração, documentos e dados relevantes.</li><li><strong>Destino:</strong> disco externo, localização de rede ou armazenamento cloud autorizado.</li><li><strong>Periodicidade:</strong> diária, semanal ou de acordo com a alteração dos dados.</li><li><strong>Retenção:</strong> durante quanto tempo manter as versões.</li><li><strong>Teste de restauro:</strong> confirmar que os ficheiros podem ser recuperados.</li></ul>
+ <p>Uma estratégia conhecida é a regra 3-2-1: manter três cópias dos dados, em dois tipos de suporte, com uma cópia fora do local principal.</p>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Cria uma pasta <code>Projeto_IoT</code> com alguns ficheiros de teste.</li><li>Define o que deve ser incluído no backup.</li><li>Escolhe um destino de laboratório autorizado.</li><li>Realiza uma cópia manual ou utiliza a ferramenta indicada pelo professor.</li><li>Altera ou elimina um ficheiro de teste e recupera a versão guardada.</li><li>Regista a data, o destino e o resultado do restauro.</li></ol></div>
+ <div class="callout warning">Sincronização não é o mesmo que backup: uma eliminação ou alteração indesejada pode ser sincronizada para outros locais. Mantém versões e testa o restauro.</div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Defini uma rotina de cópias de segurança.</label><label><input type="checkbox" class="done"> Testei a recuperação de um ficheiro.</label></div>
+</div></details>
+
+<details class="session" id="s15"><summary><span class="num">15</span><span class="stitle">Segurança: firewall, permissões e proteção dos serviços</span><span class="duration">1h30</span></summary><div class="content">
+ <p>A segurança de um servidor procura proteger a confidencialidade, integridade e disponibilidade dos dados e serviços.</p>
+ <h3>Medidas básicas</h3><ul><li>Instalar atualizações de segurança.</li><li>Utilizar palavras-passe fortes e contas individuais.</li><li>Aplicar o princípio do menor privilégio.</li><li>Ativar e configurar a Firewall do Windows.</li><li>Desativar serviços que não são necessários, após avaliação.</li><li>Guardar registos e acompanhar alertas.</li><li>Manter cópias de segurança e testar o restauro.</li></ul>
+ <h3>Firewall</h3><p>A firewall controla o tráfego de rede através de regras. Uma regra pode definir o sentido do tráfego, programa, protocolo, porta, perfil de rede e âmbito de endereços IP.</p>
+ <table><tr><th>Porta habitual</th><th>Serviço</th><th>Nota</th></tr><tr><td>80/TCP</td><td>HTTP</td><td>Acesso Web sem encriptação.</td></tr><tr><td>443/TCP</td><td>HTTPS</td><td>Acesso Web com TLS configurado.</td></tr><tr><td>53</td><td>DNS</td><td>Pode utilizar UDP e TCP.</td></tr><tr><td>67/68 UDP</td><td>DHCP IPv4</td><td>Comunicação entre clientes e servidor DHCP.</td></tr></table>
+ <div class="callout warning">Não abras todas as portas nem desatives a firewall para resolver um problema. Cria apenas regras necessárias, limitadas aos equipamentos e redes adequados.</div>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Abre <em>Windows Defender Firewall with Advanced Security</em>.</li><li>Consulta as regras de entrada e saída.</li><li>Identifica uma regra relacionada com o IIS ou HTTP.</li><li>Verifica o perfil de rede e o âmbito da regra.</li><li>Com orientação do professor, cria ou ativa uma regra de entrada para HTTP apenas no ambiente de teste.</li><li>Testa a página e regista o resultado.</li></ol></div>
+ <div class="checklist"><label><input type="checkbox" class="done"> Identifiquei regras e portas de rede.</label><label><input type="checkbox" class="done"> Compreendi o princípio do menor privilégio.</label></div>
+</div></details>
+
+<details class="session" id="s16"><summary><span class="num">16</span><span class="stitle">Instalação e configuração de clientes e testes</span><span class="duration">1h30</span></summary><div class="content">
+ <p>Um serviço só está corretamente disponibilizado quando os clientes autorizados conseguem utilizá-lo. É necessário testar a rede, os nomes, as permissões e os serviços.</p>
+ <h3>Roteiro de testes</h3><ol><li>Confirmar que o servidor está ligado e que o serviço está em execução.</li><li>Confirmar que cliente e servidor têm conectividade de rede.</li><li>Verificar o endereço IP e, se aplicável, a resolução DNS.</li><li>Aceder ao recurso pelo nome ou endereço IP.</li><li>Testar com uma conta com as permissões previstas.</li><li>Registar o resultado e qualquer mensagem de erro.</li></ol>
+ <h3>Comandos úteis</h3><div class="code">ipconfig
+ping ENDERECO_IP_DO_SERVIDOR
+nslookup NOME_DO_SERVIDOR</div>
+ <p>O acesso por telemóvel depende da rede e do modo de ligação da máquina virtual. Em modo NAT, o telemóvel pode não conseguir alcançar diretamente o servidor. Pode ser necessário usar modo bridge, uma rede virtual configurada para o efeito ou encaminhamento de portas autorizado.</p>
+ <div class="task"><strong>Atividade orientada</strong><ol><li>Num computador cliente, consulta a configuração IP.</li><li>Testa a comunicação com o servidor.</li><li>Abre a página IIS através do IP ou nome do servidor.</li><li>Se possível, repete o teste num telemóvel ligado à rede de laboratório.</li><li>Testa a consulta dos dados disponibilizados pela plataforma cloud.</li><li>Preenche uma tabela com teste, resultado esperado, resultado obtido e observações.</li></ol></div>
+ <table><tr><th>Teste</th><th>Resultado esperado</th><th>Resultado obtido</th></tr><tr><td>Ping ao servidor</td><td>Resposta, se ICMP estiver permitido.</td><td>________________</td></tr><tr><td>Abrir página IIS</td><td>Página de teste visível.</td><td>________________</td></tr><tr><td>Consultar dados</td><td>Registos apresentados.</td><td>________________</td></tr></table>
+ <div class="checklist"><label><input type="checkbox" class="done"> Testei a comunicação de um cliente.</label><label><input type="checkbox" class="done"> Registei os resultados dos testes.</label></div>
+</div></details>
+
+<details class="session" id="s17"><summary><span class="num">17</span><span class="stitle">Consolidação e avaliação</span><span class="duration">1h</span></summary><div class="content">
+ <p>Nesta sessão, cada formando demonstra o funcionamento dos serviços configurados e apresenta os resultados dos testes de comunicação e segurança.</p>
+ <h3>Lista de verificação para a demonstração</h3>
+ <div class="checklist">
+ <label><input type="checkbox" class="done"> Identifico a função do servidor e os clientes do projeto.</label>
+ <label><input type="checkbox" class="done"> Apresento a configuração da máquina virtual e do Windows Server.</label>
+ <label><input type="checkbox" class="done"> Mostro a configuração de rede.</label>
+ <label><input type="checkbox" class="done"> Demonstro utilizadores, grupos ou permissões.</label>
+ <label><input type="checkbox" class="done"> Apresento uma pasta partilhada ou um serviço instalado.</label>
+ <label><input type="checkbox" class="done"> Demonstro a página publicada no IIS, se aplicável.</label>
+ <label><input type="checkbox" class="done"> Explico como os dados IoT podem chegar a um serviço ou base de dados.</label>
+ <label><input type="checkbox" class="done"> Apresento medidas de segurança e uma cópia de segurança.</label>
+ <label><input type="checkbox" class="done"> Mostro os resultados dos testes e identifico limitações.</label>
+ </div>
+ <h3>Questões de revisão</h3><ol><li>Qual é a principal diferença entre um sistema operativo cliente e um servidor?</li><li>Para que serve um endereço IP estático num servidor?</li><li>Qual é a diferença entre DNS e DHCP?</li><li>O que é uma pasta partilhada?</li><li>Qual é a função do IIS?</li><li>O que acontece num pedido HTTP GET?</li><li>Porque é importante testar um backup através de um restauro?</li><li>Porque não devemos desativar a firewall para resolver todos os problemas de comunicação?</li></ol>
+ <div class="callout"><strong>Reflexão final:</strong> Que serviço conseguiste configurar? Que dificuldade encontraste? Como verificaste que funcionava? O que melhorarias numa próxima instalação?</div>
+</div></details>
+
+<section class="panel" id="glossario"><h2>Glossário essencial</h2>
+ <table><tr><th>Termo</th><th>Explicação simples</th></tr>
+ <tr><td>API</td><td>Interface que permite a programas comunicarem com outro sistema.</td></tr><tr><td>Backup</td><td>Cópia de segurança utilizada para recuperar dados.</td></tr><tr><td>Cliente</td><td>Equipamento ou aplicação que solicita um serviço.</td></tr><tr><td>DHCP</td><td>Serviço que atribui automaticamente configurações IP.</td></tr><tr><td>DNS</td><td>Serviço que relaciona nomes com endereços IP.</td></tr><tr><td>ESP32</td><td>Microcontrolador com capacidade de comunicação, frequentemente usado em projetos IoT.</td></tr><tr><td>Firewall</td><td>Mecanismo que controla tráfego de rede através de regras.</td></tr><tr><td>HTTP/HTTPS</td><td>Protocolos de comunicação utilizados na Web; HTTPS protege a comunicação com TLS.</td></tr><tr><td>IIS</td><td>Serviço/plataforma Web da Microsoft para Windows Server.</td></tr><tr><td>IP</td><td>Endereço utilizado para identificar um equipamento numa rede IP.</td></tr><tr><td>Máquina virtual</td><td>Computador simulado por software.</td></tr><tr><td>MQTT</td><td>Protocolo de mensagens usado frequentemente em IoT.</td></tr><tr><td>Permissão</td><td>Regra que define o que um utilizador pode fazer sobre um recurso.</td></tr><tr><td>Servidor</td><td>Sistema que disponibiliza serviços a clientes.</td></tr><tr><td>VM</td><td>Abreviatura de máquina virtual.</td></tr></table>
+</section>
+
+<section class="panel" id="projeto"><h2>Projeto integrador — Servidor para um sistema IoT</h2>
+ <p><strong>Desafio:</strong> planear e demonstrar uma solução simples em que um microcontrolador ESP32 envia leituras simuladas ou reais, uma aplicação Android consulta informação e um servidor Windows disponibiliza pelo menos um serviço de rede.</p>
+ <h3>Arquitetura conceptual</h3>
+ <div class="bluebox" style="text-align:center;font-weight:650">ESP32 + sensor<br><span class="small">recolhe temperatura / humidade</span><br>↓ Wi-Fi / HTTP ou MQTT<br><strong>Serviço / API / plataforma de dados</strong><br><span class="small">recebe e guarda leituras</span><br>↓ consulta HTTP / REST<br><strong>Aplicação Android</strong><br><span class="small">apresenta os valores ao utilizador</span></div>
+ <p>O Windows Server pode ainda disponibilizar uma página Web através do IIS, resolver nomes com DNS, atribuir endereços com DHCP num laboratório isolado e partilhar ficheiros de projeto.</p>
+ <h3>Entregáveis sugeridos</h3><ol><li>Esquema da arquitetura com os equipamentos e serviços.</li><li>Registo da configuração do Windows Server e da rede.</li><li>Evidência de pelo menos um serviço configurado (por exemplo, IIS ou partilha).</li><li>Descrição do percurso dos dados entre ESP32, serviço de dados e Android.</li><li>Registo de testes, problemas encontrados e respetivas soluções.</li><li>Descrição das medidas de segurança e do plano de backup.</li></ol>
+ <h3>Critérios de autoavaliação</h3><table><tr><th>Critério</th><th>O que demonstrar</th></tr><tr><td>Compreensão</td><td>Explica corretamente os conceitos de servidor, cliente e serviços.</td></tr><tr><td>Configuração</td><td>Apresenta configurações coerentes e identifica os parâmetros utilizados.</td></tr><tr><td>Funcionamento</td><td>Demonstra serviços e testes de acesso.</td></tr><tr><td>Segurança</td><td>Justifica permissões, firewall e cópias de segurança.</td></tr><tr><td>Comunicação</td><td>Apresenta o esquema e explica os resultados com clareza.</td></tr></table>
+</section>
+<section class="panel"><h2>Notas do formando</h2><p>Utiliza este espaço para registar dúvidas, comandos, endereços de teste e decisões tomadas durante as aulas.</p><textarea style="width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" placeholder="As minhas notas…"></textarea></section>
+</main></div>
+<footer>Manual de apoio — UFCD 5114 | Sistema Operativo Servidor (Plataforma Proprietária). Material didático para utilização em contexto de formação. Os nomes de menus podem variar consoante a versão e edição do Windows Server.</footer>
+<script>
+function toggleAll(open){document.querySelectorAll('details.session').forEach(d=>d.open=open)}
+const checks=[...document.querySelectorAll('input.done')],bar=document.getElementById('progress'),txt=document.getElementById('progressText');
+function update(){const n=checks.filter(c=>c.checked).length;bar.style.width=(n/checks.length*100)+'%';txt.textContent=n+' de '+checks.length+' itens de aprendizagem assinalados.'}
+checks.forEach(c=>c.addEventListener('change',update));update();
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('pt-PT');document.querySelectorAll('main .session, main .panel, main .intro-card').forEach(el=>{if(!q){el.classList.remove('hide');return}const match=el.innerText.toLocaleLowerCase('pt-PT').includes(q);el.classList.toggle('hide',!match);if(match&&el.matches('details'))el.open=true})});
+</script>
+</body></html>

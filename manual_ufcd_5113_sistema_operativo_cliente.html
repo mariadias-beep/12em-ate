@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual UFCD 5113 — Sistema Operativo Cliente</title>
+<style>
+:root{--ink:#243247;--muted:#607086;--blue:#245b91;--pale:#eef5fb;--line:#d8e1eb;--paper:#fff;--bg:#edf1f5;--green:#28734b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#183b60,#286b9f);color:white;padding:38px 22px}
+header .wrap,main,.toolbar{max-width:1100px;margin:auto}header h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:8px 0}header p{max-width:760px;margin:12px 0 0;color:#e5f0fa}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:#c9e2f6}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px}
+button,.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#e2eaf2;color:var(--ink)}button:hover{filter:brightness(.94)}
+main{padding:0 20px 50px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+nav,.content-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #1a35500b}
+nav{padding:18px;height:max-content;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+nav h2{font-size:1.05rem;margin:0 0 10px}nav a{display:block;color:var(--ink);text-decoration:none;padding:7px 9px;border-radius:7px;font-size:.9rem}nav a:hover{background:var(--pale);color:var(--blue)}
+.content-card{padding:clamp(20px,4vw,38px);min-width:0}
+h2{color:#1e4f7d;line-height:1.25;margin-top:1.6em}h2:first-child{margin-top:0}h3{color:#315d83;margin-top:1.4em}
+p{margin:.65em 0}ul,ol{padding-left:1.4em}li{margin:.25em 0}
+.callout{background:var(--pale);border-left:4px solid var(--blue);padding:13px 16px;border-radius:7px;margin:18px 0}
+.warning{background:#fff6e8;border-left-color:#d58a21}.success{background:#edf8f1;border-left-color:var(--green)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#edf3f8}
+code,pre{font-family:Consolas,monospace}code{background:#eef1f4;padding:2px 5px;border-radius:4px}pre{background:#172536;color:#e7f1fb;padding:15px;border-radius:9px;overflow:auto}
+.session{border-top:1px solid var(--line);padding-top:25px;margin-top:28px}.session:first-of-type{border:0;padding-top:0;margin-top:0}
+.tag{display:inline-block;background:#e8f1f8;color:#245b91;border-radius:20px;padding:3px 10px;font-size:.8rem;font-weight:700}
+.task{border:1px solid var(--line);border-radius:10px;padding:15px;margin:14px 0}
+.task label{display:flex;gap:9px;align-items:flex-start;margin:7px 0}.task input{margin-top:6px;accent-color:var(--blue)}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #bac8d6;border-radius:7px;font:inherit}
+textarea{min-height:90px}.progress{height:9px;background:#dfe7ef;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:#3a8b61;width:0}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 35px;color:var(--muted);font-size:.88rem}
+@media(max-width:780px){main{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none}nav .links{columns:2}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#172536;padding:15px 0;border-bottom:2px solid #245b91}header p,.kicker{color:#334}main{display:block;padding:0}.toolbar,nav,button{display:none!important}.content-card{border:0;box-shadow:none;padding:12px 0}.session{break-inside:avoid}a{color:inherit;text-decoration:none}footer{padding:15px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Manual de apoio à formação · 25 horas · 17 sessões</div>
+<h1>UFCD 5113<br>Sistema Operativo Cliente<br><span style="font-weight:400">Plataforma Proprietária</span></h1>
+<p>Manual prático para preparar, configurar, otimizar e diagnosticar um computador Windows utilizado no desenvolvimento de aplicações Android e projetos com Arduino e ESP32.</p>
+</div></header>
+<div class="toolbar">
+<button onclick="window.print()">Imprimir / Guardar em PDF</button>
+<button class="secondary" onclick="document.querySelectorAll('.task input[type=checkbox]').forEach(x=>x.checked=false);saveProgress()">Limpar tarefas</button>
+<button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Voltar ao início</button>
+</div>
+<main>
+<nav><h2>Índice do manual</h2><div class="progress"><span id="bar"></span></div><small id="count">0 tarefas concluídas</small><div class="links">
+<a href="#objetivos">Objetivos e organização</a>
+<a href="#conceitos">Conceitos essenciais</a>
+<a href="#s1">1. Requisitos do computador</a><a href="#s2">2. Instalação e requisitos</a>
+<a href="#s3">3. Discos e sistemas de ficheiros</a><a href="#s4">4. Instalação do Windows</a>
+<a href="#s5">5. Ferramentas de desenvolvimento</a><a href="#s6">6. Dispositivos e drivers</a>
+<a href="#s7">7. USB e portas COM</a><a href="#s8">8. Hardware</a>
+<a href="#s9">9. Otimização</a><a href="#s10">10. Projeto Android</a>
+<a href="#s11">11. Telemóvel Android</a><a href="#s12">12. Rede local</a>
+<a href="#s13">13. Segurança e Firewall</a><a href="#s14">14. Diagnóstico</a>
+<a href="#s15">15. Resolução de problemas</a><a href="#s16">16. Ambiente IoT</a>
+<a href="#s17">17. Consolidação e avaliação</a><a href="#glossario">Glossário</a>
+<a href="#projeto">Projeto integrador</a><a href="#reflexao">Reflexão final</a>
+</div></nav>
+<section class="content-card">
+<h2 id="objetivos">Objetivos e organização</h2>
+<p>Ao longo desta UFCD, vais preparar um computador para trabalhar com ferramentas de programação e dispositivos físicos. O objetivo não é apenas instalar programas: é compreender como o sistema operativo gere o hardware, os dispositivos, a memória, os processos, a rede e a segurança.</p>
+<table><tr><th>Elemento</th><th>Descrição</th></tr><tr><td>Duração</td><td>25 horas</td></tr><tr><td>Organização</td><td>16 sessões de 1h30 e uma sessão final de 1h</td></tr><tr><td>Sistema principal</td><td>Windows 10/11, preferencialmente numa máquina virtual para as atividades de instalação</td></tr><tr><td>Ferramentas</td><td>Android Studio, Arduino IDE, Visual Studio Code, Gestor de Dispositivos, Gestor de Tarefas e linha de comandos</td></tr><tr><td>Dispositivos</td><td>Computador, telemóvel Android, placa Arduino ou ESP32 e cabo USB de dados</td></tr></table>
+<div class="callout"><strong>Regra de segurança:</strong> antes de alterar partições, instalar um sistema operativo ou remover drivers, confirma que estás numa máquina virtual ou que tens autorização e cópia de segurança. Não apagues nem formates discos do computador da sala.</div>
+<h2 id="conceitos">Conceitos essenciais</h2>
+<h3>O que é um sistema operativo cliente?</h3>
+<p>É o sistema operativo instalado num computador utilizado diretamente por uma pessoa para executar aplicações, gerir ficheiros, utilizar dispositivos e comunicar através de uma rede. Exemplos: Windows 10 e Windows 11.</p>
+<h3>O sistema operativo e o hardware</h3>
+<p>O sistema operativo funciona como intermediário entre as aplicações e os componentes físicos. Gere o processador, a memória RAM, o armazenamento, os periféricos, os utilizadores, as permissões e as ligações de rede.</p>
+<h3>Driver ou controlador</h3>
+<p>Um driver permite que o sistema operativo comunique corretamente com um dispositivo, por exemplo uma placa ESP32, um adaptador USB ou uma placa gráfica. Sem o driver adequado, o dispositivo pode não funcionar ou não ser reconhecido.</p>
+<h3>Aplicações usadas nesta UFCD</h3>
+<ul><li><strong>Android Studio:</strong> ambiente de desenvolvimento para aplicações Android.</li><li><strong>Arduino IDE:</strong> ambiente para escrever e carregar programas em placas compatíveis, incluindo muitas placas ESP32 após a configuração adequada.</li><li><strong>Visual Studio Code:</strong> editor de código extensível, útil para programação e edição de ficheiros.</li></ul>
+
+<div class="session" id="s1"><span class="tag">Sessão 1 · 1h30</span><h2>Identificar as necessidades do computador</h2>
+<p>Antes de instalar ferramentas, é necessário perceber se o computador tem recursos suficientes. Um ambiente de desenvolvimento pode consumir bastante memória RAM e espaço em disco, sobretudo durante a compilação e execução de emuladores.</p>
+<h3>Consultar as características do Windows</h3><ol><li>Abre o menu <strong>Iniciar</strong>.</li><li>Escreve <strong>Acerca do PC</strong> e abre a opção correspondente.</li><li>Regista o processador, a memória RAM, o tipo de sistema (32 ou 64 bits) e a edição/versão do Windows.</li><li>Abre o Explorador de Ficheiros e consulta o espaço livre na unidade principal.</li></ol>
+<h3>Atividade guiada</h3><div class="task"><p>Preenche a ficha de caracterização do computador.</p><label>Modelo/processador <input type="text" placeholder="Ex.: Intel Core..."></label><label>Memória RAM <input type="text" placeholder="Ex.: 8 GB"></label><label>Tipo de sistema <input type="text" placeholder="Ex.: 64 bits"></label><label>Espaço livre em disco <input type="text" placeholder="Ex.: 120 GB"></label><label>Versão do Windows <input type="text" placeholder="Ex.: Windows 11"></label></div>
+<div class="callout success"><strong>Verifica:</strong> consegues explicar por que motivo a RAM, o processador e o espaço em disco influenciam o funcionamento do Android Studio?</div></div>
+
+<div class="session" id="s2"><span class="tag">Sessão 2 · 1h30</span><h2>Instalação e configuração de sistemas operativos proprietários</h2>
+<p>Um sistema operativo proprietário é distribuído sob uma licença que define as condições de utilização. O Windows é um exemplo. Antes da instalação, devem ser confirmados os requisitos mínimos e recomendados publicados pelo fabricante para a versão escolhida.</p>
+<h3>Preparar uma máquina virtual</h3><ol><li>Abre a aplicação de virtualização disponibilizada pelo formador.</li><li>Cria uma nova máquina virtual e atribui-lhe um nome, por exemplo <code>Windows_Cliente_Teste</code>.</li><li>Seleciona a versão do sistema operativo correta.</li><li>Define memória RAM e espaço de armazenamento virtual de acordo com os recursos disponíveis.</li><li>Associa a imagem ISO oficial do Windows.</li><li>Confirma as definições antes de iniciar.</li></ol>
+<div class="callout warning">A máquina virtual utiliza recursos do computador anfitrião. Não atribuas toda a RAM ou todos os núcleos do processador à máquina virtual.</div>
+<div class="task"><strong>Atividade:</strong> identifica os requisitos do Windows 10/11 na documentação oficial e regista os requisitos mínimos e recomendados que encontrares. Explica a diferença entre mínimo e recomendado.<label><input type="checkbox">Identifiquei os requisitos do sistema operativo.</label><label><input type="checkbox">Criei ou analisei a configuração de uma máquina virtual.</label></div></div>
+
+<div class="session" id="s3"><span class="tag">Sessão 3 · 1h30</span><h2>Particionamento, formatação e sistemas de ficheiros</h2>
+<p>Um disco pode ser dividido em partições. Cada partição representa uma área de armazenamento que pode ser utilizada para instalar um sistema operativo ou guardar dados. A formatação prepara um volume para armazenar ficheiros através de um sistema de ficheiros.</p>
+<table><tr><th>Conceito</th><th>Explicação</th></tr><tr><td>Partição</td><td>Divisão lógica do espaço de um disco.</td></tr><tr><td>Volume</td><td>Área de armazenamento que o sistema operativo apresenta para utilização.</td></tr><tr><td>NTFS</td><td>Sistema de ficheiros comum em instalações Windows, com permissões e funcionalidades próprias.</td></tr><tr><td>FAT32</td><td>Sistema de ficheiros antigo, compatível com muitos dispositivos, mas com limitações, incluindo tamanho máximo de ficheiro de 4 GB.</td></tr><tr><td>exFAT</td><td>Formato usado frequentemente em unidades amovíveis e compatibilidade entre sistemas.</td></tr></table>
+<h3>Atividade segura em máquina virtual</h3><ol><li>Abre a ferramenta de gestão de discos da máquina virtual ou o instalador do Windows.</li><li>Observa as partições existentes sem alterar discos reais.</li><li>Identifica capacidade, espaço utilizado e espaço livre.</li><li>Na máquina virtual de treino, simula a criação de uma partição/volume, se autorizado.</li><li>Cria uma estrutura de pastas para projetos: <code>Projetos\Android</code>, <code>Projetos\Arduino</code> e <code>Documentacao</code>.</li></ol>
+<div class="callout warning">A eliminação ou formatação de uma partição pode destruir dados. Executa estas operações apenas no disco virtual de treino e com orientação.</div></div>
+
+<div class="session" id="s4"><span class="tag">Sessão 4 · 1h30</span><h2>Instalação e configuração inicial do Windows</h2>
+<p>A instalação de um sistema operativo envolve iniciar o computador através de um suporte de instalação, escolher as opções regionais, selecionar o destino e concluir a configuração inicial.</p>
+<h3>Etapas habituais</h3><ol><li>Inicia a máquina virtual a partir da ISO.</li><li>Seleciona idioma, formato de hora e teclado.</li><li>Inicia a instalação e escolhe a edição adequada, quando solicitado.</li><li>Lê e aceita os termos de licença aplicáveis.</li><li>Seleciona o tipo de instalação e o disco virtual de destino.</li><li>Aguarda a cópia dos ficheiros e os reinícios.</li><li>Configura região, teclado, utilizador, palavra-passe e opções de privacidade.</li><li>Executa as atualizações disponíveis e confirma o funcionamento.</li></ol>
+<h3>Verificação final</h3><div class="task"><label><input type="checkbox">O Windows inicia sem apresentar erros.</label><label><input type="checkbox">O idioma e o teclado estão corretos.</label><label><input type="checkbox">Existe um utilizador configurado.</label><label><input type="checkbox">As atualizações foram verificadas.</label><label><input type="checkbox">A data e a hora estão corretas.</label></div></div>
+
+<div class="session" id="s5"><span class="tag">Sessão 5 · 1h30</span><h2>Instalar ferramentas de desenvolvimento</h2>
+<p>Para desenvolver projetos tecnológicos, é necessário instalar aplicações adequadas e obter os instaladores a partir das páginas oficiais.</p>
+<table><tr><th>Ferramenta</th><th>Utilização</th><th>Exemplo de tarefa</th></tr><tr><td>Android Studio</td><td>Desenvolvimento Android</td><td>Criar uma aplicação de teste.</td></tr><tr><td>Arduino IDE</td><td>Programação de placas</td><td>Compilar e carregar um programa para ESP32/Arduino.</td></tr><tr><td>Visual Studio Code</td><td>Edição de código</td><td>Editar HTML, CSS, Python ou outros ficheiros.</td></tr></table>
+<h3>Procedimento de instalação</h3><ol><li>Consulta a página oficial da ferramenta.</li><li>Confirma os requisitos e a compatibilidade com o Windows.</li><li>Descarrega o instalador adequado ao teu sistema.</li><li>Executa o instalador com as permissões necessárias.</li><li>Segue as opções recomendadas, sem instalar software adicional desconhecido.</li><li>Abre a aplicação e confirma que inicia corretamente.</li></ol>
+<div class="callout">Não descarregues instaladores de sites desconhecidos. Verifica o endereço do fabricante e evita versões modificadas.</div>
+<div class="task"><label><input type="checkbox">Android Studio instalado ou analisado.</label><label><input type="checkbox">Arduino IDE instalado ou analisado.</label><label><input type="checkbox">Visual Studio Code instalado ou analisado.</label><label><input type="checkbox">As três aplicações abrem corretamente.</label></div></div>
+
+<div class="session" id="s6"><span class="tag">Sessão 6 · 1h30</span><h2>Gestão de dispositivos e instalação de drivers</h2>
+<p>O Gestor de Dispositivos apresenta os componentes e periféricos reconhecidos pelo Windows. Permite consultar o estado dos dispositivos e identificar problemas de controlador.</p>
+<h3>Abrir o Gestor de Dispositivos</h3><ol><li>Clica com o botão direito no menu Iniciar.</li><li>Escolhe <strong>Gestor de Dispositivos</strong>.</li><li>Expande categorias como Portas (COM e LPT), Controladores USB e Outros dispositivos.</li><li>Observa se existem símbolos de aviso.</li><li>Abre as propriedades de um dispositivo para consultar o estado e os detalhes do controlador.</li></ol>
+<h3>Drivers residentes e instaláveis</h3><p>Alguns controladores são incluídos no sistema operativo e ficam disponíveis após a instalação. Outros precisam de ser instalados ou atualizados pelo utilizador, normalmente através do fabricante do dispositivo.</p>
+<div class="task"><p>Com a placa desligada, observa a lista de dispositivos. Liga a placa e identifica que entrada aparece ou muda. Regista o nome apresentado.</p><label>Dispositivo identificado <input type="text" placeholder="Nome apresentado no Gestor de Dispositivos"></label><label>Categoria <input type="text" placeholder="Ex.: Portas (COM e LPT)"></label><label>Existe aviso? <input type="text" placeholder="Sim / Não"></label></div>
+<div class="callout warning">Instala apenas drivers compatíveis e obtidos de fontes oficiais. Não forces a instalação de um controlador desconhecido.</div></div>
+
+<div class="session" id="s7"><span class="tag">Sessão 7 · 1h30</span><h2>USB, comunicação e portas COM</h2>
+<p>Uma ligação USB pode permitir alimentação elétrica e transferência de dados. Alguns cabos USB servem apenas para carregar; para programar uma placa ou comunicar com o computador é necessário um cabo que suporte dados.</p>
+<h3>Identificar a porta COM</h3><ol><li>Liga a placa Arduino ou ESP32 ao computador com um cabo USB de dados.</li><li>Abre o Gestor de Dispositivos.</li><li>Expande <strong>Portas (COM e LPT)</strong>.</li><li>Regista a porta apresentada, por exemplo <code>COM3</code> ou <code>COM5</code>.</li><li>Abre a Arduino IDE e consulta o menu de portas para verificar se a mesma porta está disponível.</li></ol>
+<p>Se não surgir uma porta, experimenta outro cabo de dados e outra entrada USB. Verifica também se o dispositivo aparece noutra categoria ou se necessita de um driver específico.</p>
+<div class="task"><label><input type="checkbox">Liguei a placa por USB.</label><label><input type="checkbox">Identifiquei a porta COM.</label><label><input type="checkbox">Confirmei a porta na Arduino IDE.</label><label><input type="checkbox">Registei o resultado do teste.</label></div></div>
+
+<div class="session" id="s8"><span class="tag">Sessão 8 · 1h30</span><h2>Configurar o sistema de acordo com o hardware</h2>
+<p>O desempenho das ferramentas depende das características do computador. A análise do hardware ajuda a decidir que aplicações podem ser executadas em simultâneo e se será necessário utilizar um emulador ou um dispositivo físico.</p>
+<table><tr><th>Componente</th><th>Função</th><th>O que observar</th></tr><tr><td>CPU / Processador</td><td>Executa instruções e operações.</td><td>Modelo, número de núcleos e utilização.</td></tr><tr><td>RAM</td><td>Guarda temporariamente dados e programas em execução.</td><td>Capacidade total e memória disponível.</td></tr><tr><td>SSD/HDD</td><td>Armazena sistema, aplicações e ficheiros.</td><td>Capacidade, espaço livre e tipo de unidade.</td></tr><tr><td>USB</td><td>Permite ligar periféricos e placas.</td><td>Portas disponíveis e cabo adequado.</td></tr></table>
+<h3>Atividade</h3><p>Consulta o Gestor de Tarefas e as definições do Windows. Regista os componentes e avalia se o computador consegue executar o Android Studio, a Arduino IDE e o VS Code. Justifica a resposta.</p><textarea placeholder="Regista aqui a tua análise do hardware..."></textarea></div>
+
+<div class="session" id="s9"><span class="tag">Sessão 9 · 1h30</span><h2>Otimização de recursos: memória, processos e arranque</h2>
+<p>O Windows executa vários processos e serviços. O Gestor de Tarefas permite observar o consumo de CPU, memória, disco e rede, ajudando a identificar aplicações que tornam o computador mais lento.</p>
+<h3>Explorar o Gestor de Tarefas</h3><ol><li>Abre o Gestor de Tarefas com <code>Ctrl + Shift + Esc</code>.</li><li>Consulta o separador Processos.</li><li>Ordena por CPU e depois por Memória.</li><li>Identifica aplicações em execução e observa o respetivo consumo.</li><li>Consulta as aplicações de arranque e identifica as que não são necessárias no início do Windows.</li></ol>
+<div class="callout warning">Não termines processos do sistema nem desatives serviços cuja função desconheces. Desativa apenas aplicações conhecidas e dispensáveis, com autorização.</div>
+<div class="task"><label>Processo com maior consumo de CPU <input type="text"></label><label>Processo com maior consumo de memória <input type="text"></label><label>Uma aplicação de arranque que pode ser dispensável <input type="text"></label><label><input type="checkbox">Expliquei a diferença entre processo e aplicação de arranque.</label></div></div>
+
+<div class="session" id="s10"><span class="tag">Sessão 10 · 1h30</span><h2>Configurar o Android Studio e criar um projeto de teste</h2>
+<p>O Android Studio é um ambiente de desenvolvimento integrado. Permite criar projetos, editar código, compilar aplicações e executá-las num emulador ou num dispositivo Android.</p>
+<h3>Criar um projeto</h3><ol><li>Abre o Android Studio.</li><li>Escolhe a opção para criar um novo projeto.</li><li>Seleciona um modelo simples, como uma atividade vazia.</li><li>Define o nome do projeto, por exemplo <code>PrimeiraApp</code>.</li><li>Escolhe a linguagem e as opções disponibilizadas pelo ambiente de formação.</li><li>Aguarda a sincronização e indexação do projeto.</li><li>Identifica a estrutura de pastas, os ficheiros principais e as opções de execução.</li><li>Executa a compilação e regista se terminou sem erros.</li></ol>
+<h3>Conceitos a reconhecer</h3><ul><li><strong>Projeto:</strong> conjunto de ficheiros e configurações da aplicação.</li><li><strong>Compilação:</strong> processo de transformar o código e recursos num pacote executável.</li><li><strong>Emulador:</strong> dispositivo Android virtual executado no computador.</li><li><strong>Dispositivo físico:</strong> telemóvel ou tablet real ligado para testes.</li></ul>
+<div class="task"><label><input type="checkbox">Criei ou abri um projeto de teste.</label><label><input type="checkbox">Identifiquei a estrutura do projeto.</label><label><input type="checkbox">Localizei as opções de compilação e execução.</label><label><input type="checkbox">Registei o resultado da compilação.</label></div></div>
+
+<div class="session" id="s11"><span class="tag">Sessão 11 · 1h30</span><h2>Configurar um telemóvel Android e a depuração USB</h2>
+<p>Um telemóvel Android pode ser utilizado para testar uma aplicação sem recorrer ao emulador. Para isso, é necessário ativar as opções de programador e a depuração USB, quando suportadas pelo equipamento.</p>
+<h3>Ativar opções de programador</h3><ol><li>Abre as Definições do telemóvel.</li><li>Procura a secção Acerca do telefone.</li><li>Localiza a informação do número de compilação (o nome e a localização podem variar).</li><li>Toca repetidamente no número de compilação até o sistema indicar que as opções de programador foram ativadas.</li><li>Volta às Definições e abre Opções de programador.</li><li>Ativa a Depuração USB apenas quando necessário para os testes.</li><li>Liga o telemóvel ao computador com um cabo USB de dados.</li><li>Desbloqueia o telemóvel e aceita a autorização de depuração, se surgir ecrã de confirmação.</li></ol>
+<div class="callout warning">A depuração USB concede ao computador autorizado capacidade de comunicação de desenvolvimento com o telemóvel. Autoriza apenas computadores de confiança e desativa a opção quando já não for necessária.</div>
+<h3>Verificação</h3><p>Confirma se o telemóvel aparece no Android Studio ou na ferramenta de dispositivos. Se não aparecer, verifica o cabo, o modo USB, a autorização no telemóvel e os drivers do fabricante, quando necessários.</p>
+<div class="task"><label><input type="checkbox">Ativei as opções de programador.</label><label><input type="checkbox">Ativei a depuração USB.</label><label><input type="checkbox">Autorizei o computador.</label><label><input type="checkbox">O telemóvel foi reconhecido ou registei o motivo da falha.</label></div></div>
+
+<div class="session" id="s12"><span class="tag">Sessão 12 · 1h30</span><h2>Configurar uma rede local e testar a comunicação</h2>
+<p>Uma rede local permite que dispositivos próximos comuniquem entre si. Para um projeto IoT, o computador, o telemóvel e a placa ESP32 podem estar ligados à mesma rede Wi-Fi, desde que a configuração da rede o permita.</p>
+<h3>Consultar o endereço IP no Windows</h3><ol><li>Abre a linha de comandos.</li><li>Escreve <code>ipconfig</code> e prime Enter.</li><li>Localiza o adaptador Wi-Fi em utilização.</li><li>Regista o endereço IPv4, a máscara de sub-rede e o gateway predefinido.</li></ol>
+<h3>Testar comunicação</h3><p>Utiliza <code>ping</code> para testar se existe resposta de outro dispositivo na rede. Por exemplo, <code>ping 192.168.1.1</code> testa o endereço indicado, se esse endereço corresponder a um equipamento acessível na rede.</p>
+<div class="callout">Um teste ping sem resposta não prova, por si só, que o dispositivo está desligado: a firewall ou a configuração da rede pode bloquear pedidos ICMP.</div>
+<div class="task"><label>IP do computador <input type="text" placeholder="Ex.: 192.168.1.20"></label><label>IP do telemóvel <input type="text"></label><label>IP da placa ESP32 (se disponível) <input type="text"></label><label>Resultado do teste de comunicação <input type="text"></label></div></div>
+
+<div class="session" id="s13"><span class="tag">Sessão 13 · 1h30</span><h2>Segurança, permissões e Firewall do Windows</h2>
+<p>A segurança do sistema operativo inclui a gestão de utilizadores, permissões, atualizações, proteção contra software malicioso e controlo das comunicações de rede.</p>
+<h3>Firewall</h3>
+<p>A Firewall do Windows ajuda a controlar o tráfego de rede que entra e sai do computador. As regras podem permitir ou bloquear aplicações, portas ou tipos de comunicação, consoante o perfil de rede e a configuração.</p>
+<h3>Consultar as definições</h3><ol><li>Abre Segurança do Windows.</li><li>Seleciona Firewall e proteção de rede.</li><li>Identifica os perfis de rede apresentados.</li><li>Consulta as opções de permitir uma aplicação através da firewall.</li><li>Observa as permissões sem alterar regras sem autorização.</li></ol>
+<h3>Boas práticas</h3><ul><li>Utilizar contas com permissões adequadas.</li><li>Manter o Windows e as aplicações atualizados.</li><li>Não permitir comunicações de aplicações desconhecidas.</li><li>Utilizar redes públicas com precaução.</li><li>Descarregar software de fontes oficiais.</li></ul>
+<div class="task"><label><input type="checkbox">Identifiquei o perfil de rede ativo.</label><label><input type="checkbox">Localizei as definições da Firewall.</label><label><input type="checkbox">Expliquei por que não se deve desligar a Firewall para resolver qualquer problema.</label></div></div>
+
+<div class="session" id="s14"><span class="tag">Sessão 14 · 1h30</span><h2>Ferramentas de diagnóstico e linha de comandos</h2>
+<p>O Windows inclui ferramentas que ajudam a identificar problemas de rede e de dispositivos. Os comandos devem ser executados com atenção, interpretando a informação apresentada.</p>
+<table><tr><th>Comando</th><th>Finalidade</th><th>Exemplo</th></tr><tr><td><code>ipconfig</code></td><td>Consultar a configuração IP.</td><td><code>ipconfig</code></td></tr><tr><td><code>ipconfig /all</code></td><td>Mostrar informação detalhada dos adaptadores.</td><td><code>ipconfig /all</code></td></tr><tr><td><code>ping</code></td><td>Testar resposta de um endereço na rede.</td><td><code>ping 192.168.1.1</code></td></tr><tr><td><code>tracert</code></td><td>Mostrar os saltos percorridos até um destino.</td><td><code>tracert example.com</code></td></tr></table>
+<h3>Atividade prática</h3><ol><li>Abre a Linha de Comandos.</li><li>Executa <code>ipconfig</code> e identifica o IPv4.</li><li>Executa <code>ping</code> ao gateway da rede, se conhecido.</li><li>Executa <code>tracert</code> para um destino indicado pelo formador.</li><li>Regista o que cada comando permite observar.</li></ol>
+<div class="task"><label>O que indica o endereço IPv4? <textarea></textarea></label><label>O que significa receber respostas ao ping? <textarea></textarea></label><label>Para que serve o tracert? <textarea></textarea></label></div></div>
+
+<div class="session" id="s15"><span class="tag">Sessão 15 · 1h30</span><h2>Diagnosticar e resolver problemas comuns</h2>
+<p>Resolver um problema exige recolher sintomas, formular hipóteses, testar uma alteração de cada vez e confirmar o resultado. Evita alterar várias definições em simultâneo, porque isso dificulta descobrir a causa.</p>
+<table><tr><th>Sintoma</th><th>Verificações iniciais</th></tr><tr><td>Placa não reconhecida</td><td>Confirmar cabo de dados, porta USB, alimentação e Gestor de Dispositivos.</td></tr><tr><td>Porta COM indisponível</td><td>Confirmar ligação, driver, porta selecionada e se outra aplicação está a utilizar a porta.</td></tr><tr><td>Telemóvel não detetado</td><td>Desbloquear o telemóvel, confirmar modo USB, depuração USB e autorização do computador.</td></tr><tr><td>Falha de Wi-Fi</td><td>Confirmar ligação à rede, palavra-passe, endereço IP e alcance do sinal.</td></tr></table>
+<h3>Método de diagnóstico</h3><ol><li>Descreve o problema com precisão.</li><li>Identifica quando começou e o que mudou.</li><li>Verifica ligações físicas e alimentação.</li><li>Consulta mensagens de erro e o Gestor de Dispositivos.</li><li>Testa uma solução de cada vez.</li><li>Regista a alteração e o resultado.</li><li>Confirma que o problema ficou resolvido.</li></ol>
+<div class="task"><p>Escolhe um dos cenários e preenche o registo.</p><label>Problema observado <input type="text"></label><label>Possível causa <input type="text"></label><label>Teste realizado <input type="text"></label><label>Resultado e solução <textarea></textarea></label></div></div>
+
+<div class="session" id="s16"><span class="tag">Sessão 16 · 1h30</span><h2>Preparar um ambiente de desenvolvimento IoT</h2>
+<p>Nesta sessão vais reunir os conhecimentos anteriores para preparar um computador capaz de trabalhar com uma aplicação Android e uma placa ESP32. O objetivo é verificar o sistema operativo, as ferramentas, as ligações e a comunicação.</p>
+<h3>Lista de preparação</h3><div class="task"><label><input type="checkbox">O Windows está atualizado e funcional.</label><label><input type="checkbox">Existe espaço livre suficiente para os projetos.</label><label><input type="checkbox">Android Studio abre e consegue compilar um projeto de teste.</label><label><input type="checkbox">Arduino IDE abre e reconhece a configuração da placa.</label><label><input type="checkbox">A placa ESP32 é reconhecida por USB.</label><label><input type="checkbox">A porta COM correta está selecionada.</label><label><input type="checkbox">O telemóvel Android é reconhecido, se utilizado.</label><label><input type="checkbox">Os dispositivos conseguem ligar-se à rede Wi-Fi prevista.</label><label><input type="checkbox">A Firewall e as permissões foram verificadas.</label></div>
+<h3>Registo do ambiente</h3><textarea placeholder="Descreve o computador, as ferramentas instaladas, os dispositivos ligados e os testes realizados..."></textarea>
+<div class="callout success">Um ambiente está preparado quando as ferramentas abrem, os dispositivos são reconhecidos e os testes necessários são concluídos com resultados registados.</div></div>
+
+<div class="session" id="s17"><span class="tag">Sessão 17 · 1h</span><h2>Consolidação e avaliação</h2>
+<p>Na sessão final, apresenta o ambiente de desenvolvimento configurado e demonstra os testes realizados. Deves conseguir explicar as opções tomadas e identificar eventuais limitações do computador ou dos dispositivos.</p>
+<h3>Guião de demonstração</h3><ol><li>Apresenta as características principais do computador.</li><li>Mostra as ferramentas de desenvolvimento instaladas.</li><li>Abre um projeto Android e demonstra a compilação ou execução.</li><li>Liga uma placa Arduino/ESP32 e identifica a porta COM.</li><li>Mostra como consultar o endereço IP e executar um teste de rede.</li><li>Explica uma medida de segurança aplicada.</li><li>Apresenta um problema encontrado e como foi diagnosticado.</li></ol>
+<h3>Grelha de autoavaliação</h3><table><tr><th>Critério</th><th>Consegui</th><th>Preciso de melhorar</th></tr><tr><td>Identificar características do hardware e do Windows</td><td>☐</td><td>☐</td></tr><tr><td>Instalar e abrir ferramentas de desenvolvimento</td><td>☐</td><td>☐</td></tr><tr><td>Identificar dispositivos e portas COM</td><td>☐</td><td>☐</td></tr><tr><td>Configurar e testar uma ligação de rede</td><td>☐</td><td>☐</td></tr><tr><td>Aplicar boas práticas de segurança</td><td>☐</td><td>☐</td></tr><tr><td>Diagnosticar problemas de forma organizada</td><td>☐</td><td>☐</td></tr></table></div>
+
+<h2 id="glossario">Glossário</h2>
+<table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Android Studio</td><td>Ambiente de desenvolvimento para aplicações Android.</td></tr><tr><td>Arduino IDE</td><td>Ambiente de programação para placas compatíveis com o ecossistema Arduino.</td></tr><tr><td>Driver</td><td>Software que permite ao sistema operativo comunicar com um dispositivo.</td></tr><tr><td>ESP32</td><td>Família de microcontroladores com funcionalidades de comunicação, incluindo Wi-Fi e Bluetooth em vários modelos.</td></tr><tr><td>Firewall</td><td>Mecanismo que controla comunicações de rede.</td></tr><tr><td>IPv4</td><td>Formato de endereço utilizado para identificar interfaces numa rede IP.</td></tr><tr><td>Máquina virtual</td><td>Ambiente de computador simulado por software.</td></tr><tr><td>Porta COM</td><td>Identificador de uma porta de comunicação série apresentada pelo Windows.</td></tr><tr><td>RAM</td><td>Memória temporária utilizada pelos programas em execução.</td></tr><tr><td>Sistema de ficheiros</td><td>Método utilizado para organizar e guardar ficheiros num volume.</td></tr><tr><td>USB</td><td>Interface utilizada para ligar dispositivos e transferir dados/energia.</td></tr></table>
+
+<h2 id="projeto">Projeto integrador — Preparar o computador para um projeto IoT</h2>
+<p><strong>Desafio:</strong> preparar e documentar um computador para desenvolver uma aplicação Android que comunique com uma placa ESP32. A comunicação pode ser testada por USB e, quando a infraestrutura estiver disponível, por Wi-Fi.</p>
+<h3>Entregáveis</h3><ol><li>Ficha com as características do computador.</li><li>Lista das ferramentas instaladas e respetivas funções.</li><li>Registo do reconhecimento da placa e da porta COM.</li><li>Registo do projeto Android de teste e do resultado da compilação.</li><li>Registo dos endereços IP e dos testes de rede realizados.</li><li>Descrição de uma medida de segurança e de um problema diagnosticado.</li><li>Pequena demonstração oral do ambiente preparado.</li></ol>
+<h3>Critérios de sucesso</h3><ul><li>O sistema operativo e as ferramentas estão funcionais.</li><li>Os dispositivos são ligados e identificados corretamente.</li><li>Os testes são realizados de forma segura e documentada.</li><li>O aluno explica os passos e interpreta os resultados.</li></ul>
+
+<h2 id="reflexao">Reflexão final do aluno</h2>
+<p>Responde com frases completas.</p>
+<label>1. Qual foi a tarefa que realizaste com maior facilidade?</label><textarea></textarea>
+<label>2. Que dificuldade encontraste e como a ultrapassaste?</label><textarea></textarea>
+<label>3. Que cuidados deves ter antes de instalar drivers ou alterar discos?</label><textarea></textarea>
+<label>4. Que conhecimentos desta UFCD serão úteis num projeto com Android e ESP32?</label><textarea></textarea>
+<div class="callout"><strong>Nota para o aluno:</strong> guarda este manual e os registos das atividades na pasta de documentação do teu projeto. Podes imprimir o manual ou utilizar a opção “Imprimir / Guardar em PDF”.</div>
+</section>
+</main>
+<footer>UFCD 5113 — Sistema Operativo Cliente (Plataforma Proprietária) · Manual de apoio à formação · Material de estudo e prática.</footer>
+<script>
+function saveProgress(){
+ const boxes=[...document.querySelectorAll('.task input[type=checkbox]')];
+ const done=boxes.filter(x=>x.checked).length;
+ document.getElementById('count').textContent=done+' de '+boxes.length+' tarefas concluídas';
+ document.getElementById('bar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+}
+document.querySelectorAll('.task input[type=checkbox]').forEach(x=>x.addEventListener('change',saveProgress));
+saveProgress();
+</script>
+</body></html>
