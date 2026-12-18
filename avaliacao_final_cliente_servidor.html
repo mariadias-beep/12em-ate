@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliação Final — Sistemas Operativos Cliente e Servidor</title>
+<style>
+:root{--ink:#243247;--muted:#607086;--blue:#245b91;--pale:#eef5fb;--line:#d8e1eb;--green:#28734b;--red:#a43d3d}
+*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#183b60,#286b9f);color:#fff;padding:36px 20px}header .wrap,main,footer{max-width:1000px;margin:auto}h1{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;margin:7px 0}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:#c9e2f6;font-weight:700}
+header p{max-width:760px;color:#e5f0fa}.toolbar{max-width:1000px;margin:auto;padding:14px 18px;display:flex;gap:9px;flex-wrap:wrap}
+main{padding:0 18px 45px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin:0 0 17px;box-shadow:0 3px 14px #1a35500b}
+h2{font-size:1.35rem;color:#1e4f7d;margin:0 0 13px}h3{font-size:1.08rem;margin:0 0 10px}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #bac8d6;border-radius:7px;font:inherit}textarea{min-height:75px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-weight:650;margin-bottom:5px}
+button{border:0;border-radius:8px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#e2eaf2;color:var(--ink)}button:hover{filter:brightness(.95)}
+.question{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;break-inside:avoid}.qhead{font-weight:700;margin-bottom:9px}.qnum{display:inline-grid;place-items:center;background:var(--pale);color:var(--blue);border-radius:50%;width:29px;height:29px;margin-right:8px}
+.option{display:flex;gap:9px;padding:6px 4px;align-items:flex-start}.option input{margin-top:6px;accent-color:var(--blue)}
+.result{display:none;border-radius:10px;padding:18px;background:#edf8f1;border:1px solid #c7e4d1}.result h2{color:var(--green)}.score{font-size:2rem;font-weight:800;color:var(--green)}
+.feedback{font-size:.92rem;margin-top:8px}.correct{color:var(--green);font-weight:700}.incorrect{color:var(--red);font-weight:700}
+.rubric td,.rubric th{border:1px solid var(--line);padding:9px;text-align:left}.rubric{width:100%;border-collapse:collapse}.rubric th{background:#edf3f8}
+.callout{background:var(--pale);border-left:4px solid var(--blue);padding:12px 15px;border-radius:7px}
+footer{padding:0 18px 35px;color:var(--muted);font-size:.9rem}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#172536;padding:12px 0;border-bottom:2px solid #245b91}header p,.eyebrow{color:#334}.toolbar,button{display:none!important}main{padding:0}.panel{box-shadow:none;border:0;border-bottom:1px solid #bbb;padding:15px 0}.question{break-inside:avoid}.result{display:block!important}textarea,input[type=text]{border:1px solid #777}footer{padding:10px 0}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Avaliação final · UFCD 5113 + UFCD 5114</div>
+<h1>Sistemas Operativos<br>Cliente e Servidor</h1>
+<p>Prova de consolidação dos conhecimentos sobre instalação e configuração do sistema operativo cliente, gestão de dispositivos, serviços de rede, comunicação cliente-servidor, segurança e diagnóstico.</p></div></header>
+<div class="toolbar"><button onclick="corrigir()">Corrigir avaliação</button><button class="secondary" onclick="window.print()">Imprimir / Guardar em PDF</button><button class="secondary" onclick="location.reload()">Reiniciar</button></div>
+<main>
+<section class="panel"><h2>Identificação do aluno</h2><div class="grid">
+<div class="field"><label for="nome">Nome</label><input id="nome" type="text"></div>
+<div class="field"><label for="turma">Turma</label><input id="turma" type="text"></div>
+<div class="field"><label for="data">Data</label><input id="data" type="text" placeholder="____ / ____ / ______"></div>
+<div class="field"><label for="formador">Formador(a)</label><input id="formador" type="text"></div>
+</div></section>
+<section class="panel"><h2>Informações da avaliação</h2>
+<p><strong>Cotação total: 20 valores.</strong> A prova contém 20 questões de escolha múltipla, cada uma com a cotação de 1 valor.</p>
+<div class="callout">Seleciona apenas uma resposta por questão. Lê todas as opções antes de responder. No final, carrega em <strong>Corrigir avaliação</strong> para obter a classificação automática.</div></section>
+<section class="panel"><h2>Parte A — Conhecimentos teóricos (20 valores)</h2><div id="questions"></div></section>
+<section class="panel"><h2>Parte B — Questão prática de consolidação</h2>
+<p>Imagina que estás a preparar um pequeno sistema IoT. Um telemóvel Android e uma placa ESP32 comunicam através de uma rede Wi-Fi. Um computador disponibiliza um serviço Web onde são guardadas as leituras.</p>
+<div class="field"><label>1. Explica, por palavras tuas, a diferença entre cliente e servidor. (Resposta escrita)</label><textarea placeholder="Escreve a tua resposta..."></textarea></div>
+<div class="field"><label>2. Indica dois serviços ou protocolos que podem ser necessários nesta rede e explica a sua função.</label><textarea placeholder="Ex.: DHCP, DNS, HTTP/HTTPS..."></textarea></div>
+<div class="field"><label>3. Refere duas verificações que farias se o telemóvel não conseguisse comunicar com o servidor.</label><textarea placeholder="Escreve duas verificações..."></textarea></div>
+<p class="callout">A Parte B é uma atividade de resposta aberta para discussão ou correção pelo formador. Pode ser utilizada como complemento formativo; a classificação automática da página considera as 20 questões da Parte A.</p>
+</section>
+<section class="panel result" id="result"><h2>Resultado da avaliação</h2><div class="score" id="score"></div><p id="message"></p><div id="details"></div></section>
+<section class="panel"><h2>Grelha de registo do formador</h2>
+<table class="rubric"><tr><th>Componente</th><th>Cotação</th><th>Classificação</th></tr>
+<tr><td>Parte A — 20 questões de escolha múltipla</td><td>20 valores</td><td>________</td></tr>
+<tr><td>Parte B — respostas práticas (opcional / apreciação qualitativa)</td><td>Complementar</td><td>________</td></tr>
+<tr><th>Classificação final</th><th>20 valores</th><th>________</th></tr></table>
+<p><strong>Observações do formador:</strong></p><textarea placeholder="Regista observações, dificuldades ou aspetos a melhorar..."></textarea>
+</section>
+</main><footer>Avaliação final — Sistemas Operativos Cliente e Servidor · Material de apoio à formação.</footer>
+<script>
+const questions = [
+{q:'Qual é a principal função de um sistema operativo cliente?', options:['Gerir serviços centrais para toda a rede','Permitir ao utilizador executar aplicações e gerir os recursos do seu computador','Atribuir automaticamente endereços IP a todos os equipamentos','Substituir o hardware do computador'], answer:1},
+{q:'Qual destas opções é um exemplo de sistema operativo cliente?', options:['Windows 11','DNS','DHCP','Apache'], answer:0},
+{q:'Para que serve um driver?', options:['Criar contas de utilizador','Aumentar a velocidade da Internet','Permitir a comunicação entre o sistema operativo e um dispositivo','Guardar cópias de segurança automaticamente'], answer:2},
+{q:'Ao ligar uma placa ESP32 por USB, onde podes procurar a porta de comunicação no Windows?', options:['Gestor de Tarefas > Arranque','Gestor de Dispositivos > Portas (COM e LPT)','Definições > Personalização','Explorador de Ficheiros > Transferências'], answer:1},
+{q:'Que característica do cabo USB é importante para programar uma placa?', options:['Ser exclusivamente de carregamento','Ter iluminação LED','Suportar transferência de dados','Ser sempre inferior a 10 cm'], answer:2},
+{q:'Qual é a função do Gestor de Tarefas?', options:['Criar partições no disco','Consultar processos e consumo de CPU e memória','Configurar registos DNS públicos','Instalar automaticamente qualquer driver'], answer:1},
+{q:'O que é uma máquina virtual?', options:['Um computador simulado por software','Um cabo de rede virtual','Uma aplicação de edição de imagem','Um tipo de memória RAM'], answer:0},
+{q:'Qual é a finalidade da Firewall do Windows?', options:['Aumentar a capacidade do disco','Controlar determinadas comunicações de rede','Criar aplicações Android','Formatar unidades USB'], answer:1},
+{q:'Qual é a função principal de um sistema operativo servidor?', options:['Executar apenas jogos','Disponibilizar serviços e recursos a outros equipamentos','Substituir todos os computadores clientes','Impedir a comunicação em rede'], answer:1},
+{q:'Numa arquitetura cliente-servidor, o que faz normalmente o cliente?', options:['Envia pedidos para utilizar um serviço','Atribui sempre endereços IP','Gere obrigatoriamente o DNS','Substitui o servidor'], answer:0},
+{q:'Qual é a função do serviço DNS?', options:['Atribuir endereços IP automaticamente','Traduzir nomes de domínio em endereços IP','Controlar a memória RAM','Gerir portas USB'], answer:1},
+{q:'Qual é a função do serviço DHCP?', options:['Atribuir configurações IP automaticamente aos clientes','Publicar páginas HTML','Criar utilizadores locais no Android','Controlar a compilação de aplicações'], answer:0},
+{q:'Que protocolo é normalmente utilizado para aceder a páginas Web?', options:['FTP','HTTP/HTTPS','DHCP','USB'], answer:1},
+{q:'O que identifica um endereço IP numa rede?', options:['Uma interface/dispositivo na comunicação IP','A capacidade da memória RAM','O nome do utilizador do Windows','O tipo de sistema de ficheiros'], answer:0},
+{q:'Que comando permite consultar a configuração IP no Windows?', options:['mkdir','ipconfig','format','compile'], answer:1},
+{q:'Para que serve o comando ping?', options:['Instalar um servidor DNS','Testar a resposta de outro equipamento na rede','Criar uma pasta partilhada','Atualizar drivers'], answer:1},
+{q:'O que significa conceder permissões a uma pasta partilhada?', options:['Definir quem pode aceder e que operações pode realizar','Aumentar o espaço do disco','Alterar o endereço IP do servidor','Desativar a Firewall'], answer:0},
+{q:'Qual é uma boa prática antes de alterar partições ou formatar um disco?', options:['Desligar a Firewall','Fazer uma cópia de segurança e confirmar o disco correto','Eliminar todos os drivers','Desinstalar o sistema operativo'], answer:1},
+{q:'Num projeto IoT, qual é um exemplo de fluxo cliente-servidor?', options:['A aplicação Android envia um pedido ao servidor para guardar uma leitura do ESP32','O monitor envia energia ao router','O teclado atribui IP ao servidor','A RAM publica uma página Web'], answer:0},
+{q:'Se um computador não detetar uma placa ESP32, qual deve ser uma das primeiras verificações?', options:['Alterar o DNS público','Verificar cabo USB de dados, ligação e Gestor de Dispositivos','Desativar permanentemente a Firewall','Formatar o computador'], answer:1}
+];
+const root=document.getElementById('questions');
+questions.forEach((q,i)=>{
+ const box=document.createElement('div');box.className='question';box.id='q'+i;
+ const title=document.createElement('div');title.className='qhead';title.innerHTML='<span class="qnum">'+(i+1)+'</span>'+q.q;box.appendChild(title);
+ q.options.forEach((op,j)=>{
+  const lab=document.createElement('label');lab.className='option';
+  const inp=document.createElement('input');inp.type='radio';inp.name='q'+i;inp.value=j;
+  const span=document.createElement('span');span.textContent=op;
+  lab.append(inp,span);box.appendChild(lab);
+ });root.appendChild(box);
+});
+function corrigir(){
+ let score=0,answered=0,detail='';
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  const box=document.getElementById('q'+i);
+  box.querySelector('.feedback')?.remove();
+  const fb=document.createElement('div');fb.className='feedback';
+  if(selected){answered++;if(Number(selected.value)===q.answer){score++;fb.innerHTML='<span class="correct">Resposta correta (+1 valor)</span>';}else{fb.innerHTML='<span class="incorrect">Resposta incorreta.</span> Resposta certa: '+q.options[q.answer];}}
+  else{fb.innerHTML='<span class="incorrect">Sem resposta.</span> Resposta certa: '+q.options[q.answer];}
+  box.appendChild(fb);
+ });
+ const result=document.getElementById('result');result.style.display='block';
+ document.getElementById('score').textContent=score.toFixed(0)+' / 20 valores';
+ document.getElementById('message').textContent='Respondeste a '+answered+' de 20 questões. '+(score>=18?'Excelente resultado!':score>=14?'Bom trabalho.':score>=10?'Resultado suficiente; revê os conteúdos em que tiveste dificuldades.':'É importante rever os conteúdos e voltar a praticar.');
+ document.getElementById('details').textContent='Cada resposta correta vale 1 valor. A classificação apresentada corresponde à Parte A.';
+ result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script></body></html>
